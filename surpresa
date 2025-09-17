@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Convite Especial 💙</title>
+<style>
+  body {
+    font-family: system-ui, Arial, sans-serif;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    width: 360px;
+  }
+  h1 {
+    margin-top: 0;
+    font-size: 1.6rem;
+    color: #333;
+  }
+  p {
+    font-size: 1rem;
+    color: #555;
+  }
+  .buttons {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+    height: 50px;
+  }
+  button {
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+  }
+  .yes {
+    background: #22c55e;
+    color: white;
+  }
+  .yes:hover {
+    background: #16a34a;
+  }
+  .think {
+    background: #f59e0b;
+    color: white;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: top 0.15s, left 0.15s;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Convite especial 💙</h1>
+    <p>Topa ir comigo ao <b>Old Five</b> em Ponta Negra,<br>
+    dia <b>20</b>, com tudo pago? 🍹✨</p>
+    <div class="buttons" id="btnArea">
+      <button class="yes" id="yes">SIM</button>
+      <button class="think" id="think">Vou pensar</button>
+    </div>
+  </div>
+
+<script>
+const think = document.getElementById('think');
+const area = document.getElementById('btnArea');
+const yes = document.getElementById('yes');
+
+// ação do SIM → abre link do WhatsApp
+yes.addEventListener('click', () => {
+  const msg = encodeURIComponent( "Ok...,vamos ne🙄🙄");
+  window.open("https://wa.me/5584994900845?text=" + msg, "_blank");
+});
+
+// "Vou pensar" foge do mouse
+think.addEventListener('mouseenter', () => {
+  const rect = area.getBoundingClientRect();
+  const maxLeft = rect.width - think.offsetWidth - 10;
+  const maxTop = rect.height - think.offsetHeight - 10;
+  const left = Math.floor(Math.random() * maxLeft);
+  const top = Math.floor(Math.random() * maxTop);
+  think.style.left = left + "px";
+  think.style.top = top + "px";
+});
+
+// fallback para celular (toque no "vou pensar")
+think.addEventListener('click', (e) => {
+  e.preventDefault();
+  think.textContent = '🤔 hmmm...';
+  setTimeout(()=> think.textContent = 'Vou pensar', 1200);
+});
+</script>
+</body>
+</html>
